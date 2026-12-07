@@ -1,0 +1,138 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyM7KQHffW+/otbjYFKuvxaL",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/jayelynabritton-ux/Jayelyn-Britton-Interest-Calculator2/blob/main/Interest%20calculator\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "xFlkHv0ZpXDg",
+        "outputId": "5c9c193c-e70c-46d4-d9b7-e3785114486e"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Welcome to the Investment Interest Calculator!\n",
+            "This program calculates simple or compound interest based on your selection.\n",
+            "\n",
+            "Choose the type of interest calculation:\n",
+            "Enter 'S' for Simple Interest\n",
+            "Enter 'C' for Compound Interest\n"
+          ]
+        }
+      ],
+      "source": [
+        "# Interest Calculator Program\n",
+        "# Author: [Jayelyn Britton]\n",
+        "# Purpose: This program calculates either simple\n",
+        "# interest or compound interest for an investment,\n",
+        "# based on user choice. It uses functions and\n",
+        "# input validation to ensure correct calculations.\n",
+        "\n",
+        "# Function to calculate simple interest\n",
+        "def simple_interest(principal, rate, time):\n",
+        "    return principal * (1 + rate * time)\n",
+        "\n",
+        "# Function to calculate compound interest\n",
+        "def compound_interest(principal, rate, times_per_year, years):\n",
+        "    return principal * (1 + rate / times_per_year) ** (times_per_year * years)\n",
+        "\n",
+        "# Function to get a positive numeric input from the user\n",
+        "def get_positive_number(prompt):\n",
+        "    while True:\n",
+        "        value = input(prompt)\n",
+        "        try:\n",
+        "            number = float(value)\n",
+        "            if number > 0:\n",
+        "                return number\n",
+        "            else:\n",
+        "                print(\"Please enter a value greater than 0.\")\n",
+        "        except ValueError:\n",
+        "            print(\"Invalid input. Please enter a numeric value.\")\n",
+        "\n",
+        "# Function to get user's choice for interest type\n",
+        "def get_interest_choice():\n",
+        "    while True:\n",
+        "        print(\"Choose the type of interest calculation:\")\n",
+        "        print(\"Enter 'S' for Simple Interest\")\n",
+        "        print(\"Enter 'C' for Compound Interest\")\n",
+        "        choice = input(\"Your choice (S/C): \").strip().upper()\n",
+        "        if choice == 'S' or choice == 'C':\n",
+        "            return choice\n",
+        "        else:\n",
+        "            print(\"Invalid choice. Please enter 'S' or 'C'.\")\n",
+        "\n",
+        "# Main program\n",
+        "print(\"Welcome to the Investment Interest Calculator!\")\n",
+        "print(\"This program calculates simple or compound interest based on your selection.\")\n",
+        "print()\n",
+        "\n",
+        "while True:\n",
+        "    choice = get_interest_choice()\n",
+        "    print()\n",
+        "\n",
+        "    principal = get_positive_number(\"Enter the principal amount (initial investment): \")\n",
+        "    rate = get_positive_number(\"Enter the annual interest rate (as a percentage, e.g., 5 for 5%): \") / 100\n",
+        "    years = get_positive_number(\"Enter the time period in years: \")\n",
+        "\n",
+        "    if choice == 'S':\n",
+        "        # Calculate simple interest\n",
+        "        final_amount = simple_interest(principal, rate, years)\n",
+        "        print()\n",
+        "        print(f\"Simple Interest Calculation:\")\n",
+        "        print(f\"Principal: ${principal:.2f}\")\n",
+        "        print(f\"Annual Rate: {rate*100:.2f}%\")\n",
+        "        print(f\"Time: {years:.2f} years\")\n",
+        "        print(f\"Accrued Amount: ${final_amount:.2f}\")\n",
+        "    else:\n",
+        "        # Get number of times interest is compounded per year\n",
+        "        times_per_year = get_positive_number(\"Enter number of times interest is compounded per year: \")\n",
+        "        final_amount = compound_interest(principal, rate, times_per_year, years)\n",
+        "        print()\n",
+        "        print(f\"Compound Interest Calculation:\")\n",
+        "        print(f\"Principal: ${principal:.2f}\")\n",
+        "        print(f\"Annual Rate: {rate*100:.2f}%\")\n",
+        "        print(f\"Compounded: {int(times_per_year)} times per year\")\n",
+        "        print(f\"Time: {years:.2f} years\")\n",
+        "        print(f\"Accrued Amount: ${final_amount:.2f}\")\n",
+        "\n",
+        "    print()  # Separate output phases\n",
+        "\n",
+        "    # Ask if the user wants to calculate again\n",
+        "    again = input(\"Would you like to perform another calculation? (y/n): \").lower()\n",
+        "    if again != 'y':\n",
+        "        print(\"Thank you for using the Interest Calculator. Goodbye!\")\n",
+        "        break"
+      ]
+    }
+  ]
+}
